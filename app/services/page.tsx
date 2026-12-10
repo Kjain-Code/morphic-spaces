@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { Footer } from "@/components/layout/footer";
-import { ServicesHero } from "@/components/services/services-hero";
-import { ServicesOverview } from "@/components/services/services-overview";
-import { ServicesApproach } from "@/components/services/services-approach";
+import { ProcessSheets } from "@/components/services/process-sheets";
+import { ServiceStage } from "@/components/services/service-stage";
 import { WhatWeCreate } from "@/components/services/what-we-create";
 import { TailoredForYou } from "@/components/services/tailored-for-you";
 import { MorphicApproach } from "@/components/services/morphic-approach";
@@ -22,9 +21,8 @@ export default function ServicesPage() {
   return (
     <>
       <main>
-        <ServicesHero />
-        <ServicesOverview />
-        <ServicesApproach />
+        <ServiceStage />
+        <ProcessSheets />
         <WhatWeCreate />
         <TailoredForYou />
         <MorphicApproach />

@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { LogoMark } from "@/components/ui/logo-mark";
 import { SERVICES } from "@/lib/services-data";
+import { onScrollFrame } from "@/lib/scroll-frame";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -67,6 +68,7 @@ function ServicesMegaMenu() {
         */}
         <Link
           href="/services"
+          onClick={() => setIsOpen(false)}
           className="inline-block text-[11px] uppercase tracking-[0.25em] text-white/90 transition-colors duration-300 hover:text-white"
         >
           Services
@@ -98,6 +100,9 @@ function ServicesMegaMenu() {
         />
       </motion.div>
 
+      {/* Invisible bridge over the gap between the trigger and the panel, so the pointer doesn't count as having left while it crosses it. */}
+      {isOpen && <div aria-hidden="true" className="absolute left-1/2 top-full h-4 w-[36rem] -translate-x-1/2" />}
+
       <AnimatePresence>
         {isOpen && (
           <motion.div
@@ -120,6 +125,7 @@ function ServicesMegaMenu() {
                     >
                       <Link
                         href={`/services/${service.slug}`}
+                        onClick={() => setIsOpen(false)}
                         onMouseEnter={() => setActiveSlug(service.slug)}
                         onFocus={() => setActiveSlug(service.slug)}
                         className="group flex items-baseline gap-4 border-t border-[var(--ivory-10)] py-3 first:border-t-0"
@@ -165,6 +171,7 @@ function ServicesMegaMenu() {
 
             <Link
               href="/services"
+              onClick={() => setIsOpen(false)}
               className="flex items-center justify-between border-t border-[var(--ivory-10)] px-6 py-4 text-[10px] uppercase tracking-[0.25em] text-[var(--ivory-55)] transition-colors hover:text-[var(--gold)]"
             >
               View All Services
@@ -229,18 +236,103 @@ function MobileServicesAccordion({ onNavigate }: { onNavigate: () => void }) {
   );
 }
 
+/** Within this many pixels of the top of the page, the bar always shows. */
+const TOP_ZONE = 60;
+/** Bringing the mouse this close to the top of the window brings the bar down. */
+const REVEAL_ZONE = 96;
+/** How long the bar waits after the mouse leaves before it slides away again. */
+const HIDE_DELAY_MS = 350;
+
 /**
- * The one global fixed navbar. Deliberately stateless with respect to
- * scroll/route — same position, height and typography everywhere, always.
- * No solid background: a fixed, non-toggling vignette (constant regardless
- * of scroll position or what's beneath it) is the only thing standing
- * between the nav content and full transparency, kept just dark enough for
- * the white nav text to read over both the video and lighter sections
- * further down the page.
+ * The one global fixed navbar, same position, height and typography on every
+ * page. At the top of a page it shows over a light vignette. Once the page is
+ * scrolled it slides up out of the way; bringing the mouse to the top of the
+ * window brings it back down, now over a darker gradient so it never sits on
+ * top of the page's text. It also stays while it has keyboard focus or the
+ * phone menu is open. Phones have no mouse, so there it comes back when you
+ * scroll up.
  */
 export function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isHidden, setIsHidden] = useState(false);
+  const [isLifted, setIsLifted] = useState(false);
   const menuRef = useRef<HTMLElement>(null);
+  const menuOpenRef = useRef(false);
+  const refreshRef = useRef(() => {});
+
+  useEffect(() => {
+    menuOpenRef.current = isMenuOpen;
+    refreshRef.current();
+  }, [isMenuOpen]);
+
+  useEffect(() => {
+    const header = menuRef.current;
+    if (!header) return;
+    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+    let mouseNear = false;
+    let focusInside = false;
+    let lastY = window.scrollY;
+    /** Phones: shown after scrolling up, hidden after scrolling down. */
+    let scrolledUp = false;
+    let hideTimer = 0;
+
+    const refresh = () => {
+      const y = window.scrollY;
+      const atTop = y < TOP_ZONE;
+      const wanted = atTop || menuOpenRef.current || focusInside || (finePointer.matches ? mouseNear : scrolledUp);
+      if (wanted) {
+        window.clearTimeout(hideTimer);
+        hideTimer = 0;
+        // Pick the backdrop only while the bar is to stay: on its way out it
+        // keeps the one it has, so no dark band flashes up just before it goes.
+        setIsLifted(!atTop);
+        setIsHidden(false);
+      } else if (!hideTimer) {
+        hideTimer = window.setTimeout(() => {
+          hideTimer = 0;
+          setIsHidden(true);
+        }, mouseNear || finePointer.matches ? HIDE_DELAY_MS : 0);
+      }
+    };
+    refreshRef.current = refresh;
+
+    const stopFollowing = onScrollFrame(() => {
+      const y = window.scrollY;
+      if (Math.abs(y - lastY) > 6) {
+        scrolledUp = y < lastY;
+        lastY = y;
+      }
+      refresh();
+    });
+    const onPointerMove = (event: PointerEvent) => {
+      if (event.pointerType !== "mouse") return;
+      const near =
+        event.clientY < REVEAL_ZONE || (event.target instanceof Node && header.contains(event.target));
+      if (near === mouseNear) return;
+      mouseNear = near;
+      refresh();
+    };
+    const onFocusIn = () => {
+      focusInside = true;
+      refresh();
+    };
+    const onFocusOut = (event: FocusEvent) => {
+      focusInside = event.relatedTarget instanceof Node && header.contains(event.relatedTarget);
+      refresh();
+    };
+
+    window.addEventListener("pointermove", onPointerMove, { passive: true });
+    header.addEventListener("focusin", onFocusIn);
+    header.addEventListener("focusout", onFocusOut);
+    return () => {
+      stopFollowing();
+      window.clearTimeout(hideTimer);
+      refreshRef.current = () => {};
+      window.removeEventListener("pointermove", onPointerMove);
+      header.removeEventListener("focusin", onFocusIn);
+      header.removeEventListener("focusout", onFocusOut);
+    };
+  }, []);
 
   useEffect(() => {
     if (!isMenuOpen) return;
@@ -261,10 +353,20 @@ export function Navbar() {
   }, [isMenuOpen]);
 
   return (
-    <header ref={menuRef} className="fixed inset-x-0 top-0 z-50">
+    <header
+      ref={menuRef}
+      data-hidden={isHidden || undefined}
+      className="fixed inset-x-0 top-0 z-50 transition-transform duration-[450ms] ease-[cubic-bezier(0.22,1,0.36,1)] data-[hidden]:-translate-y-full data-[hidden]:duration-[600ms] data-[hidden]:ease-[cubic-bezier(0.65,0,0.35,1)] motion-reduce:transition-none"
+    >
+      {/* At the top of the page: a light vignette over the opening photo. */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-black/60 via-black/25 to-transparent [mask-image:linear-gradient(to_bottom,black_0%,black_55%,transparent_100%)]"
+        className={`pointer-events-none absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-black/60 via-black/25 to-transparent transition-opacity duration-[450ms] ease-[cubic-bezier(0.22,1,0.36,1)] [mask-image:linear-gradient(to_bottom,black_0%,black_55%,transparent_100%)] ${!isHidden && !isLifted ? "opacity-100" : "opacity-0 duration-[600ms] ease-[cubic-bezier(0.65,0,0.35,1)]"}`}
+      />
+      {/* Brought back down over the page: a darker gradient, so the bar never sits on the page's text. */}
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-x-0 top-0 h-44 bg-[linear-gradient(to_bottom,rgba(23,22,20,0.97)_0%,rgba(23,22,20,0.9)_45%,rgba(23,22,20,0.55)_72%,rgba(23,22,20,0)_100%)] transition-opacity duration-[450ms] ease-[cubic-bezier(0.22,1,0.36,1)] sm:h-52 ${!isHidden && isLifted ? "opacity-100" : "opacity-0 duration-[600ms] ease-[cubic-bezier(0.65,0,0.35,1)]"}`}
       />
       <div className="relative mx-auto flex h-20 max-w-7xl items-center justify-between px-6 sm:h-22 sm:px-10">
         <Link href="/" aria-label="Morphic Spaces — Home" className="relative z-10">

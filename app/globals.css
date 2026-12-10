@@ -1,5 +1,49 @@
 @import "tailwindcss";
 
+/* Landscape layout of the homepage hero. Matches the `tall` check in
+   components/home/sketch/camera.ts (width / height < 0.85). */
+@custom-variant wide (@media (min-aspect-ratio: 17/20));
+
+/* A mouse or trackpad on a large screen: labels can wait for a hover. */
+@custom-variant hoverable (@media (hover: hover) and (pointer: fine) and (min-width: 1024px));
+
+/* The sideways walk on /projects. Everywhere else it is a normal grid.
+   Matches WALK_QUERY in components/projects/project-walk.tsx. */
+@custom-variant walk (@media (min-width: 1024px) and (min-aspect-ratio: 17/20) and (prefers-reduced-motion: no-preference) and (scripting: enabled));
+
+/*
+ * What shows for a moment while a site font loads: a system font, resized to
+ * take up about the same space, so text barely moves when the real font
+ * arrives. These are Google Fonts' own numbers. lib/fonts.ts uses them because
+ * the ones Next.js works out from the font files are further off.
+ */
+@font-face {
+  font-family: "Cormorant Garamond Fallback";
+  src: local("Times New Roman");
+  ascent-override: 95.27%;
+  descent-override: 29.59%;
+  line-gap-override: 0.0%;
+  size-adjust: 96.98%;
+}
+
+@font-face {
+  font-family: "Fraunces Fallback";
+  src: local("Times New Roman");
+  ascent-override: 84.71%;
+  descent-override: 22.09%;
+  line-gap-override: 0.0%;
+  size-adjust: 115.45%;
+}
+
+@font-face {
+  font-family: "Manrope Fallback";
+  src: local("Arial");
+  ascent-override: 103.31%;
+  descent-override: 29.07%;
+  line-gap-override: 0.0%;
+  size-adjust: 103.19%;
+}
+
 /*
  * Design tokens for the architecture-studio visual system.
  * Alpha variants are pre-computed (rather than relying on Tailwind's
@@ -135,4 +179,110 @@ html::-webkit-scrollbar {
   display: none; /* Chromium/WebKit */
   width: 0;
   height: 0;
+}
+
+/*
+ * Scroll-driven photos and type (Projects and Services).
+ *
+ * --reveal goes from 0 to 1 as an item arrives on screen. --drift goes from 1
+ * to -1 as it travels across. JavaScript sets both (reveal-on-scroll.tsx and
+ * project-walk.tsx). They default to "arrived" and "centred", so without
+ * JavaScript, or with reduced motion, everything is simply in place.
+ */
+@property --reveal {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+
+@property --drift {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .reveal-start {
+    --reveal: 0;
+  }
+
+  /* The frame opens up as it arrives... */
+  .photo-frame {
+    clip-path: inset(calc((1 - var(--reveal)) * 18%) calc((1 - var(--reveal)) * 10%));
+  }
+
+  /* ...while the photo settles, and slides slower than its frame. */
+  .photo-drift {
+    transform: translate(calc(var(--drift) * var(--drift-x, 0%)), calc(var(--drift) * var(--drift-y, 4%)))
+      scale(calc(1.24 - var(--reveal) * 0.12));
+  }
+}
+
+/* Type that lights up from left to right. The padding gives letters like "p"
+   and "y" room, since anything outside the box would be cut off. */
+.reveal-text {
+  padding-block: 0.1em 0.22em;
+  margin-block: -0.1em -0.22em;
+  color: transparent;
+  background: linear-gradient(90deg, var(--ivory) calc(var(--reveal) * 100%), var(--ivory-20) 0);
+  background-clip: text;
+}
+
+/*
+ * Page-to-page photo transition: a project's photo grows from its thumbnail
+ * into the top of its own page. See <ViewTransition> in project-card.tsx and
+ * project-detail.tsx. Browsers without support just change page as usual.
+ */
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-group(.project-photo) {
+  animation-duration: 0.65s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+::view-transition-old(.project-photo),
+::view-transition-new(.project-photo) {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  overflow: clip;
+}
+
+/* Filtering the project wall: photos move to their new places. */
+::view-transition-group(.wall-move) {
+  animation-duration: 0.6s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+::view-transition-new(.wall-enter) {
+  animation: wall-enter 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+::view-transition-old(.wall-exit) {
+  animation: wall-exit 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes wall-enter {
+  from {
+    opacity: 0;
+    scale: 0.94;
+  }
+}
+
+@keyframes wall-exit {
+  to {
+    opacity: 0;
+    scale: 0.96;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
 }

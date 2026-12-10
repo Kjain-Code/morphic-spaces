@@ -3,6 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "motion/react";
+import { ViewTransition } from "react";
+import { useOpenedPhotoName } from "@/lib/photo-transition";
 import type { Project } from "@/components/projects/project-data";
 import { PROJECT_COUNT } from "@/components/projects/project-data";
 
@@ -23,18 +25,23 @@ export interface ProjectDetailProps {
  */
 export function ProjectDetail({ project, previous, next, service }: ProjectDetailProps) {
   const place = project.location === "India" ? "" : `, ${project.location}`;
+  const photoName = useOpenedPhotoName(project.id);
 
   return (
     <>
       <section className="relative h-[85svh] w-full overflow-hidden bg-[var(--charcoal)] sm:h-dvh">
-        <Image
-          src={project.image}
-          alt={`${project.title} — ${project.category.toLowerCase()} project by Morphic Spaces${project.title.includes(project.location) ? "" : place}`}
-          fill
-          sizes="100vw"
-          priority
-          className="object-cover"
-        />
+        <ViewTransition name={photoName} share="project-photo" default="none">
+          <div className="absolute inset-0">
+            <Image
+              src={project.image}
+              alt={`${project.title} — ${project.category.toLowerCase()} project by Morphic Spaces${project.title.includes(project.location) ? "" : place}`}
+              fill
+              sizes="100vw"
+              priority
+              className="object-cover"
+            />
+          </div>
+        </ViewTransition>
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-black/20" />
 
         <div className="absolute inset-x-0 bottom-0 px-6 pb-14 sm:px-10 sm:pb-20">

@@ -1,62 +1,30 @@
-"use client";
-
-import { motion } from "motion/react";
 import { fraunces } from "@/lib/fonts";
 import { MORPHIC_APPROACH_POINTS } from "@/lib/services-data";
 
-const EASE = [0.22, 1, 0.36, 1] as const;
-
 /**
- * "The Morphic Approach" — the one light/cream section on an otherwise dark
- * page, matching the brief's call for a tonal break. Black typography on
- * --ivory, gold numerals, four short principles in a simple numbered row
- * rather than the dark page's icon-pillar treatment (see AboutPhilosophy),
- * so the two studios' "four points" sections don't read as the same
- * component reskinned.
+ * The studio's four principles. The page's one light section: a hard cut from
+ * dark to light, with nothing moving, so the words do the work.
  */
 export function MorphicApproach() {
   return (
-    <section className="border-t border-[var(--ivory-10)] bg-[var(--ivory)] px-6 py-20 sm:px-10 sm:py-28">
-      <div className="mx-auto max-w-7xl">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-10% 0px" }}
-          transition={{ duration: 0.8, ease: EASE }}
-          className="max-w-2xl"
+    <section aria-labelledby="approach-title" className="bg-[var(--ivory)] text-[var(--charcoal)]">
+      <div className="mx-auto grid max-w-7xl gap-14 px-6 py-24 sm:px-10 sm:py-32 lg:grid-cols-12 lg:gap-0">
+        <h2
+          id="approach-title"
+          className={`${fraunces.className} text-balance text-4xl font-light leading-[1.05] tracking-tight sm:text-5xl lg:sticky lg:top-32 lg:col-span-5 lg:self-start`}
         >
-          <span className="block text-[13px] font-semibold uppercase tracking-[0.3em] text-[var(--gold-dark)]">
-            The Morphic Approach
-          </span>
-          <h2
-            className={`${fraunces.className} mt-6 max-w-xl text-3xl font-light leading-[1.15] tracking-tight text-[var(--charcoal)] sm:text-4xl lg:text-5xl`}
-          >
-            Four Principles Behind
-            <br />
-            Everything We <em className="italic text-[var(--gold-dark)]">Shape.</em>
-          </h2>
-        </motion.div>
-
-        <div className="mt-14 grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 sm:mt-16 lg:grid-cols-4">
-          {MORPHIC_APPROACH_POINTS.map((point, index) => (
-            <motion.div
-              key={point.number}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-10% 0px" }}
-              transition={{ duration: 0.7, ease: EASE, delay: index * 0.1 }}
-              className="border-t border-[var(--charcoal)]/10 pt-6"
-            >
-              <span className={`${fraunces.className} text-3xl font-light text-[var(--gold-dark)]`}>
-                {point.number}
-              </span>
-              <h3 className="mt-4 text-sm font-medium uppercase tracking-[0.1em] text-[var(--charcoal)]">
-                {point.title}
-              </h3>
-              <p className="mt-3 text-sm leading-relaxed text-[var(--charcoal)]/60">{point.description}</p>
-            </motion.div>
+          Four Principles Behind Everything We <em>Shape.</em>
+        </h2>
+        <dl className="lg:col-span-6 lg:col-start-7">
+          {MORPHIC_APPROACH_POINTS.map((point) => (
+            <div key={point.title} className="border-t border-[var(--charcoal-20)] py-8 first:border-t-0 first:pt-0 lg:py-10">
+              <dt className={`${fraunces.className} text-2xl font-light tracking-tight sm:text-3xl`}>{point.title}</dt>
+              <dd className="mt-3 max-w-md text-pretty leading-relaxed text-[rgba(23,22,20,0.72)]">
+                {point.description}
+              </dd>
+            </div>
           ))}
-        </div>
+        </dl>
       </div>
     </section>
   );

@@ -40,40 +40,18 @@ export const PROJECTS: Project[] = [
     location: "Panchkula",
     year: "2024",
     description:
-      "A three-storey Panchkula residence composed in charcoal stone and warm timber, its balconies stepping back in a quiet rhythm to soften the street-facing elevation. A projecting timber-lined roof canopy shades the top floor, while a planted forecourt and low boundary fencing keep the ground level open and welcoming. Seen lit up after dark, the home's stacked volumes read as a single, calm silhouette against the neighbourhood around it.",
+      "A three-storey Panchkula residence composed in charcoal stone and warm timber, its balconies stepping back in a quiet rhythm to soften the street-facing elevation. A projecting timber-lined roof canopy shades the top floor, while a planted forecourt and low boundary fencing keep the ground level open and welcoming. Seen lit up after dark, the home's stacked volumes read as a single, calm silhouette against the neighbourhood around it. Inside, the family living room sits under a layered ceiling of timber panels and white trays edged in warm cove light, with a chandelier at its centre and a panelled TV wall facing the sofas.",
     image: "/images/projects/renovation/147p-panchkula.jpg",
-    gallery: ["/images/projects/renovation/panchkula-gallery-2.jpg", "/images/projects/renovation/panchkula-gallery-3.jpg"],
-  },
-  {
-    id: "147p-panchkula-interior",
-    number: "02",
-    category: "Interiors",
-    title: "147-P Residence, Interior",
-    location: "Panchkula",
-    year: "2024",
-    description:
-      "A double-height living room finished in walnut panelling and marble, its faceted timber ceiling drawing the eye up and toward the stair beyond. The open living and dining area is anchored by a textured feature wall behind the television, with a floating console and a curated mix of warm lighting keeping the marble floor from feeling cold. It is a space built for a family that entertains, with the dining table only a few steps from the main seating.",
-    image: "/images/projects/interior-design/147p-panchkula-interior.jpg",
-  },
-  {
-    id: "interior-at-panchkula",
-    number: "03",
-    category: "Interiors",
-    title: "A Panchkula Interior",
-    location: "Panchkula",
-    year: "2024",
-    description:
-      "A contemporary living space built around a sculpted staircase and dark timber panelling, its patterned rug and stone floor holding the room together. The open plan carries through to a dining area and a second lounge with a large framed artwork as its focal point, all lit by a mix of recessed and accent lighting. A private lift beside the stair rounds out a layout built for easy movement between floors.",
-    image: "/images/projects/interior-design/interior-panchkula.jpg",
+    // The interior was its own project ("147-P Residence, Interior") until 2026-12-06.
     gallery: [
-      "/images/projects/interior-design/interior-panchkula-gallery-1.jpg",
-      "/images/projects/interior-design/interior-panchkula-gallery-2.jpg",
-      "/images/projects/interior-design/interior-panchkula-gallery-3.jpg",
+      "/images/projects/renovation/panchkula-gallery-2.jpg",
+      "/images/projects/renovation/panchkula-gallery-3.jpg",
+      "/images/projects/interior-design/147p-panchkula-interior.jpg",
     ],
   },
   {
     id: "residence-at-karnal",
-    number: "04",
+    number: "02",
     category: "Residential",
     title: "Residence at Karnal",
     location: "Karnal",
@@ -84,7 +62,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "residence-at-yamuna-nagar",
-    number: "05",
+    number: "03",
     category: "Residential",
     title: "Residence at Yamuna Nagar",
     location: "Yamuna Nagar",
@@ -95,7 +73,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "residence-at-kaithal",
-    number: "06",
+    number: "04",
     category: "Residential",
     title: "Residence at Kaithal",
     location: "Kaithal",
@@ -106,19 +84,19 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "residence-at-mohali",
-    number: "07",
+    number: "05",
     category: "Residential",
     title: "Residence at Mohali",
     location: "Mohali",
     year: "2025",
     description:
       "A Mohali residence composed of stacked glass balconies and warm stone cladding, its planted forecourt framing a sculptural entrance. Inside, the living areas continue the same material language: a brick accent wall and a timber-slat ceiling frame an open lounge and dining area, with a sunken sofa, a wet bar and a floating staircase built for entertaining as much as everyday living. Large glazing throughout keeps every level connected to the greenery outside.",
-    image: "/images/projects/architecture/residence-mohali.jpg",
+    image: "/images/projects/architecture/residence-mohali-v2.jpg",
     gallery: ["/images/projects/interior-design/mohali-interior-1.jpg", "/images/projects/interior-design/mohali-interior-2.jpg"],
   },
   {
     id: "96-20-gurugram",
-    number: "08",
+    number: "06",
     category: "Commercial",
     title: "96/20, Gurugram",
     location: "Gurugram",
@@ -130,7 +108,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "kaushik-clinic-kaithal",
-    number: "09",
+    number: "07",
     category: "Commercial",
     title: "Kaushik Homeo Clinic, Kaithal",
     location: "Kaithal",
@@ -146,7 +124,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "karnal-classical-concept",
-    number: "10",
+    number: "08",
     category: "Residential",
     title: "Classical Residence Concept, Karnal",
     location: "Karnal",
@@ -158,7 +136,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "karnal-modern-concept",
-    number: "11",
+    number: "09",
     category: "Residential",
     title: "Modern Residence Concept, Karnal",
     location: "Karnal",
@@ -170,7 +148,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "karnal-contemporary-concept",
-    number: "12",
+    number: "10",
     category: "Residential",
     title: "Contemporary Residence Concept, Karnal",
     location: "Karnal",
@@ -182,7 +160,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "karnal-stone-concept",
-    number: "13",
+    number: "11",
     category: "Residential",
     title: "Stone Residence Concept, Karnal",
     location: "Karnal",
@@ -193,31 +171,24 @@ export const PROJECTS: Project[] = [
     gallery: ["/images/projects/visualization/karnal-stone-gallery-1.jpg"],
   },
   {
-    id: "karnal-commercial-concept",
-    number: "14",
-    category: "Commercial",
-    title: "Commercial Complex Concept, Karnal",
-    location: "Karnal",
-    year: "2025",
-    description:
-      "A design study for a mixed-use Karnal building, ground-floor retail shutters set beneath two storeys of residential balconies above. A dark stone-clad column and a wood-lined canopy mark the residential entrance beside the row of shops, keeping the two uses visually distinct while sharing one facade. The design keeps the shutters and balconies in a simple, repeating grid so the building can read clearly from a moving car.",
-    image: "/images/projects/visualization/karnal-commercial-concept.jpg",
-  },
-  {
     id: "karnal-corner-concept",
-    number: "15",
+    number: "12",
     category: "Commercial",
     title: "Corner Building Concept, Karnal",
     location: "Karnal",
     year: "2025",
     description:
-      "A second mixed-use design study for a Karnal corner plot, its ground floor of shops wrapping the street corner beneath three storeys of stone-and-marble residential floors above. A perforated stone screen and a tall vertical signage panel mark the main entrance, while wrought-iron balcony railings repeat around both street-facing sides. The corner massing gives the building frontage on two roads, doubling its visibility for the shops below.",
+      "A mixed-use design study for a Karnal corner plot, with a row of shops on the ground floor and homes on the floors above. The building shows a different face to each road: on one, a deep balcony with a glass railing runs over four shop shutters; on the other, stacked balconies with slatted railings frame the residential entrance between the shops. A dark stone-clad column and a timber-lined roof canopy tie the two sides together, and the corner gives the shops frontage on two streets.",
     image: "/images/projects/visualization/karnal-corner-concept.jpg",
-    gallery: ["/images/projects/visualization/karnal-corner-gallery-1.jpg"],
+    // Was two projects ("Commercial Complex Concept" was this building's other street front), merged 2026-12-06.
+    gallery: [
+      "/images/projects/visualization/karnal-corner-gallery-1.jpg",
+      "/images/projects/visualization/karnal-commercial-concept.jpg",
+    ],
   },
   {
     id: "karnal-jali-concept",
-    number: "16",
+    number: "13",
     category: "Residential",
     title: "Jali Residence Concept, Karnal",
     location: "Karnal",
@@ -228,7 +199,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "residence-at-banur",
-    number: "17",
+    number: "14",
     category: "Residential",
     title: "Residence at Banur",
     location: "Banur",
@@ -240,14 +211,14 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "residence-at-banur-interior",
-    number: "18",
+    number: "15",
     category: "Interiors",
     title: "Residence at Banur, Interior",
     location: "Banur",
     year: "2025",
     description:
       "A double-height foyer built around a marble-clad staircase, its glass balustrade and warm timber handrail lit by a suspended crystal chandelier above. The mezzanine landing holds a compact library and lounge behind a wood-and-brass bookshelf, while a themed children's room and a ground-floor sitting area round out a home designed for a young, growing family.",
-    image: "/images/projects/interior-design/residence-banur-interior.jpg",
+    image: "/images/projects/interior-design/residence-banur-interior-v2.jpg",
     gallery: [
       "/images/projects/interior-design/residence-banur-interior-gallery-1.jpg",
       "/images/projects/interior-design/residence-banur-interior-gallery-2.jpg",
@@ -256,7 +227,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "arora-residence-panchkula",
-    number: "19",
+    number: "16",
     category: "Residential",
     title: "Arora Residence, Panchkula",
     location: "Panchkula",
@@ -268,7 +239,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "panchkula-duplex-interior",
-    number: "20",
+    number: "17",
     category: "Interiors",
     title: "A Panchkula Duplex, Interior",
     location: "Panchkula",
@@ -276,15 +247,17 @@ export const PROJECTS: Project[] = [
     description:
       "A double-height Panchkula living space finished in walnut panelling and warm marble, its floating TV console and sculpted pendant lighting anchoring an open living and dining layout. A private lift and a marble-clad staircase rise together beside the seating area, with a skylight above the stairwell keeping the upper landing lit through the day. Framed artwork and a patterned area rug round out a layout built for daily living as much as entertaining.",
     image: "/images/projects/interior-design/panchkula-duplex-interior.jpg",
+    // "A Panchkula Interior" was the same home with three of the same photos; merged 2026-12-06.
     gallery: [
       "/images/projects/interior-design/panchkula-duplex-interior-gallery-1.jpg",
+      "/images/projects/interior-design/interior-panchkula-gallery-1.jpg",
       "/images/projects/interior-design/panchkula-duplex-interior-gallery-2.jpg",
       "/images/projects/interior-design/panchkula-duplex-interior-gallery-3.jpg",
     ],
   },
   {
     id: "residential-apartments-concept",
-    number: "21",
+    number: "18",
     category: "Residential",
     title: "Residential Apartments Concept",
     location: "India",
@@ -296,7 +269,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "commercial-building-concept",
-    number: "22",
+    number: "19",
     category: "Commercial",
     title: "Commercial Building Concept",
     location: "India",
@@ -307,7 +280,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "group-housing-concept",
-    number: "23",
+    number: "20",
     category: "Residential",
     title: "Group Housing Concept",
     location: "India",
@@ -326,7 +299,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "pg-building-concept",
-    number: "24",
+    number: "21",
     category: "Residential",
     title: "PG Building Concept",
     location: "India",

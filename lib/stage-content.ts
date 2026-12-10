@@ -1,16 +1,16 @@
 /**
- * The editorial content shown over the cinematic video. This is Morphic
- * Spaces' studio website — the video is atmospheric footage of one house,
- * not a listing for it, so the copy is about the studio (its positioning,
- * introduction, philosophy), never a room-by-room narration of the footage.
+ * The editorial content shown over the homepage's line drawing (see
+ * components/home/sketch). The copy is about the studio, never a description
+ * of what is being drawn.
  *
- * Only real client-provided copy is used, in four beats spread evenly across
- * the scroll range (`start`–`end`, both 0–1, each a clean 1/4 slice after the
- * opening beat). `position` varies per beat — side (left/right) and height
- * (top/center/bottom) — so the block doesn't read as pinned to one spot for
- * the whole journey. The final beat closes the journey with an invitation
- * rather than more description, since the homepage has nothing after it —
- * this pinned section IS the entire page.
+ * Only real client-provided copy is used, in four beats. Each shows between
+ * `start` and `end` (scroll progress, 0–1). The long gap before the last beat
+ * is deliberate: nothing competes with walking into the house, so the hall's
+ * light coming on is the moment people remember.
+ *
+ * `position` applies on landscape screens, and the drawing's camera
+ * (components/home/sketch/camera.ts) is framed around it: move one and the
+ * other needs to follow. On portrait screens every beat sits below the drawing.
  */
 export type StagePosition = "bottom-left" | "bottom-right" | "top-left" | "top-right" | "center-left" | "center-right";
 
@@ -27,7 +27,7 @@ export const STAGE_CONTENT: StageContent[] = [
   {
     // Hero
     start: 0,
-    end: 2 / 8,
+    end: 0.165,
     position: "bottom-left",
     label: "Morphic Spaces",
     headlineLines: ["BEYOND FORM.", "SHAPING EXPERIENCE."],
@@ -37,8 +37,8 @@ export const STAGE_CONTENT: StageContent[] = [
   },
   {
     // Studio introduction
-    start: 2 / 8,
-    end: 4 / 8,
+    start: 0.185,
+    end: 0.36,
     position: "center-right",
     label: "Studio",
     headlineLines: ["DESIGNING PLACES", "WITH INTENTION."],
@@ -47,8 +47,8 @@ export const STAGE_CONTENT: StageContent[] = [
   },
   {
     // Design philosophy / approach
-    start: 4 / 8,
-    end: 6 / 8,
+    start: 0.385,
+    end: 0.6,
     position: "top-left",
     label: "Design Philosophy",
     headlineLines: ["CONSIDERED,", "DISTINCTIVE, TIMELESS."],
@@ -57,13 +57,14 @@ export const STAGE_CONTENT: StageContent[] = [
   },
   {
     // Closing invitation — the journey's final beat and the homepage's only
-    // call to action, since nothing renders below this pinned section.
-    start: 6 / 8,
+    // call to action, since nothing renders below this pinned section (the
+    // links are in components/home/stage-content.tsx).
+    start: 0.8,
     end: 1,
-    position: "bottom-right",
+    position: "bottom-left",
     label: "Begin",
     headlineLines: ["EVERY VISION", "STARTS SOMEWHERE."],
     supportingText:
-      "Ours begin with a conversation — about your site, your life within it, and the place you want it to become.",
+      "Ours begin with a conversation about your site, your life within it, and the place you want it to become.",
   },
 ];

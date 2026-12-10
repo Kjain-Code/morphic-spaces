@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PhoneMenu } from "@/components/layout/phone-menu";
 import { LogoMark } from "@/components/ui/logo-mark";
 
 // "Recognition" is deliberately left out here: the page behind it
@@ -14,8 +15,9 @@ const FOOTER_LINKS = [
   { label: "Contact Us", href: "/contact" },
 ];
 
+const CONTACT_LINK_STYLE = "text-[11px] uppercase tracking-[0.25em] text-white/35 transition-colors hover:text-white";
+
 const CONTACT_LINKS = [
-  { label: "+91 90535 11417", href: "tel:+919053511417" },
   { label: "morphicspaces@gmail.com", href: "mailto:morphicspaces@gmail.com" },
   { label: "Instagram", href: "https://www.instagram.com/morphic_spaces", external: true },
 ];
@@ -31,13 +33,14 @@ export function Footer() {
             &copy; {new Date().getFullYear()} Morphic Spaces
           </p>
           <p className="mt-2 text-[11px] uppercase tracking-[0.25em] text-white/35">Shop No. 18, Dhakoli, Punjab</p>
-          <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
+          <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2">
+            <PhoneMenu label="+91 90535 11417" className={CONTACT_LINK_STYLE} />
             {CONTACT_LINKS.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
                 {...(link.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                className="text-[11px] uppercase tracking-[0.25em] text-white/35 transition-colors hover:text-white"
+                className={CONTACT_LINK_STYLE}
               >
                 {link.label}
               </a>

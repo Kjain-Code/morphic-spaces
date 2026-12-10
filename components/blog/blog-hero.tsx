@@ -41,7 +41,7 @@ export function BlogHero({ articleCount }: { articleCount: number }) {
         className="absolute inset-x-0 bottom-0 top-[9%] lg:left-[30%] lg:right-[4%] lg:top-[13%]"
       >
         <Image
-          src="/images/projects/interior-design/residence-banur-interior.jpg"
+          src="/images/projects/interior-design/residence-banur-interior-v2.jpg"
           alt="Residence at Banur interior by Morphic Spaces — marble staircase and double-height foyer"
           fill
           sizes="(min-width: 1024px) 66vw, 100vw"

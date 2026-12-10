@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Manrope } from "next/font/google";
 import Script from "next/script";
 import { Navbar } from "@/components/layout/navbar";
 import { SmoothScrollProvider } from "@/components/providers/smooth-scroll-provider";
 import { JsonLd } from "@/components/seo/json-ld";
+import { cormorant, manrope } from "@/lib/fonts";
 import {
   absoluteUrl,
   ORGANIZATION_ID,
@@ -15,24 +15,6 @@ import {
   WEBSITE_ID,
 } from "@/lib/seo";
 import "./globals.css";
-
-// Editorial display serif for large headings; body/UI sans below. Loaded as
-// CSS variables and wired into Tailwind's font-serif/font-sans utilities via
-// the @theme block in globals.css, so every existing font-serif/font-sans
-// class site-wide picks these up automatically.
-const cormorant = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
-  variable: "--font-cormorant",
-  display: "swap",
-});
-
-const manrope = Manrope({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-manrope",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

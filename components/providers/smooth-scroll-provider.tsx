@@ -29,6 +29,36 @@ if (typeof window !== "undefined") {
  * app/layout.tsx — this effect closes the one gap that script can't reach:
  * in-app navigation between pages.
  */
+type WheelInterceptor = (deltaY: number, event: WheelEvent | TouchEvent) => boolean;
+
+let activeLenis: Lenis | null = null;
+let wheelInterceptor: WheelInterceptor | null = null;
+
+/**
+ * Lets one part of a page take over the wheel for a while (the Services
+ * opening pages from photo to photo). Return true to say "handled": Lenis
+ * then ignores that event. Returns a function that hands the wheel back.
+ */
+export function interceptWheel(fn: WheelInterceptor): () => void {
+  wheelInterceptor = fn;
+  return () => {
+    if (wheelInterceptor === fn) wheelInterceptor = null;
+  };
+}
+
+/** Even start and finish, so a glide reads as one slide rather than a jump. */
+const easeInOutCubic = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
+
+/** Glides the page to `y` through Lenis, so the two never fight. */
+export function glideTo(y: number, seconds: number, onComplete: () => void) {
+  if (activeLenis) {
+    activeLenis.scrollTo(y, { duration: seconds, easing: easeInOutCubic, lock: true, force: true, onComplete });
+  } else {
+    window.scrollTo({ top: y, behavior: "smooth" });
+    window.setTimeout(onComplete, seconds * 1000);
+  }
+}
+
 export function SmoothScrollProvider({ children }: { children: React.ReactNode }) {
   const lenisRef = useRef<Lenis | null>(null);
   const pathname = usePathname();
@@ -39,8 +69,10 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
       duration: 0.7,
       easing: (t: number) => Math.min(1, 1.001 - 2 ** (-10 * t)),
       smoothWheel: true,
+      virtualScroll: ({ deltaY, event }) => !wheelInterceptor?.(deltaY, event),
     });
     lenisRef.current = lenis;
+    activeLenis = lenis;
 
     lenis.on("scroll", ScrollTrigger.update);
 
@@ -54,6 +86,7 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
       gsap.ticker.remove(tick);
       lenis.destroy();
       lenisRef.current = null;
+      activeLenis = null;
     };
   }, []);
 

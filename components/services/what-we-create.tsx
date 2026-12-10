@@ -1,55 +1,38 @@
-"use client";
-
-import { motion } from "motion/react";
+import { RevealOnScroll } from "@/components/ui/reveal-on-scroll";
 import { fraunces } from "@/lib/fonts";
 import { WHAT_WE_CREATE } from "@/lib/services-data";
 
-const EASE = [0.22, 1, 0.36, 1] as const;
-
-/**
- * "What We Create" — the building types the studio designs across
- * (Residential, Commercial, Hospitality, Institutional, Landscape,
- * Visualization), sitting between the studio's process (ServicesApproach)
- * and its four design principles (MorphicApproach). Same numbered-grid
- * language as ServicesApproach's process column, but laid out as an even
- * six-tile grid since there's no single-file sequence to it.
- */
+/** The kinds of spaces the studio designs, as large type that lights up line by line as it is read. */
 export function WhatWeCreate() {
   return (
-    <section className="border-t border-[var(--ivory-10)] bg-[var(--charcoal)] px-6 py-20 sm:px-10 sm:py-28">
-      <div className="mx-auto max-w-7xl">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-10% 0px" }}
-          transition={{ duration: 0.8, ease: EASE }}
-          className="max-w-2xl"
+    <section aria-labelledby="create-title" className="bg-[var(--charcoal)]">
+      <RevealOnScroll className="mx-auto max-w-5xl px-6 py-24 sm:px-10 sm:py-32">
+        <h2
+          id="create-title"
+          className={`${fraunces.className} max-w-3xl text-balance text-2xl font-light leading-snug tracking-tight text-[var(--ivory)] sm:text-3xl`}
         >
-          <span className="block text-[13px] font-semibold uppercase tracking-[0.3em] text-[var(--gold)]">What We Create</span>
-          <h2 className={`${fraunces.className} mt-6 text-3xl font-light leading-[1.15] tracking-tight text-[var(--ivory-90)] sm:text-4xl lg:text-5xl`}>
-            From An Idea To A Complete
-            <br />
-            Spatial <em className="italic text-[var(--gold)]">Experience.</em>
-          </h2>
-        </motion.div>
+          From An Idea To A Complete Spatial <em>Experience.</em>
+        </h2>
 
-        <div className="mt-14 grid grid-cols-1 gap-x-8 gap-y-10 border-t border-[var(--ivory-10)] sm:mt-16 sm:grid-cols-2 lg:grid-cols-3">
-          {WHAT_WE_CREATE.map((item, index) => (
-            <motion.div
-              key={item.number}
-              initial={{ opacity: 0, y: 22 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-10% 0px" }}
-              transition={{ duration: 0.7, ease: EASE, delay: (index % 3) * 0.1 }}
-              className="border-b border-[var(--ivory-10)] pb-8 pt-8 sm:border-b-0 sm:pt-10"
+        <ul className="mt-14 lg:mt-20">
+          {WHAT_WE_CREATE.map((item) => (
+            <li
+              key={item.title}
+              className="grid items-baseline gap-x-10 gap-y-4 border-t border-[var(--ivory-10)] py-7 last:border-b lg:grid-cols-12 lg:py-8"
             >
-              <span className="text-xs text-[var(--gold)]">{item.number}</span>
-              <h3 className={`${fraunces.className} mt-4 text-2xl font-light text-[var(--ivory-90)]`}>{item.title}</h3>
-              <p className="mt-3 max-w-xs text-sm leading-relaxed text-[var(--ivory-55)]">{item.description}</p>
-            </motion.div>
+              <h3
+                data-reveal="0.9 0.5"
+                className={`${fraunces.className} reveal-start reveal-text w-fit text-[1.75rem] font-light leading-none tracking-tight sm:text-4xl lg:col-span-7 lg:text-5xl`}
+              >
+                {item.title}
+              </h3>
+              <p className="max-w-md text-pretty leading-relaxed text-[var(--ivory-70)] lg:col-span-5">
+                {item.description}
+              </p>
+            </li>
           ))}
-        </div>
-      </div>
+        </ul>
+      </RevealOnScroll>
     </section>
   );
 }

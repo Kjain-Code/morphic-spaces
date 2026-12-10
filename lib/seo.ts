@@ -4,7 +4,8 @@ export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.morphic
 export const SITE_NAME = "Morphic Spaces";
 export const SITE_DESCRIPTION =
   "Morphic Spaces is an architecture and interior design studio founded by Kunal, creating thoughtful residential, commercial and bespoke spaces across Chandigarh, Panchkula, Mohali, Karnal and Gurugram.";
-export const SHARE_IMAGE = "/images/hero/journey-poster.jpg";
+/** The last frame of the homepage drawing (its light on), without the text. */
+export const SHARE_IMAGE = "/images/hero/landing-share.jpg";
 /** Real pixel size of SHARE_IMAGE — only declared for the image whose size is known. */
 const SHARE_IMAGE_SIZE = { width: 1280, height: 720 };
 

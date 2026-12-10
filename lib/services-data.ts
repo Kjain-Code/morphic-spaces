@@ -61,7 +61,7 @@ export const SERVICES: Service[] = [
     philosophyHeading: "Architecture as response.",
     philosophyBody:
       "We believe architecture begins with listening — to the site, the climate, the context and the people who will inhabit it. Every decision follows from that understanding, not from a fixed style imposed on it.",
-    heroImage: "/images/projects/architecture/residence-mohali.jpg",
+    heroImage: "/images/projects/architecture/residence-mohali-v2.jpg",
     overviewImage: "/images/projects/architecture/residence-arora-panchkula.jpg",
   },
   {
@@ -95,7 +95,7 @@ export const SERVICES: Service[] = [
     philosophyHeading: "Interiors as experience.",
     philosophyBody:
       "A room is more than its furniture. We shape interiors through proportion, material, light and texture, so a space feels considered the moment you enter it and only reveals more the longer you stay.",
-    heroImage: "/images/projects/interior-design/residence-banur-interior.jpg",
+    heroImage: "/images/projects/interior-design/residence-banur-interior-v2.jpg",
     overviewImage: "/images/projects/interior-design/interior-panchkula.jpg",
   },
   {
@@ -228,29 +228,31 @@ export const PROCESS_STEPS = [
     number: "01",
     title: "Understand",
     description: "We begin by understanding the site, requirements, lifestyle, aspirations and opportunities associated with the project.",
-    image: "/images/services/approach/01-understand.png",
+    image: "/images/services/approach/01-understand-v2.webp",
     tag: "Site Study",
   },
   {
     number: "02",
     title: "Conceptualize",
     description: "Ideas are developed through concepts, spatial studies, material palettes and visual references.",
-    image: "/images/services/approach/02-conceptualize.jpg",
+    // The desk with sketches, moodboard and samples (the files' names are the other way round).
+    image: "/images/services/approach/03-develop.webp",
     tag: "Concept Ideas",
   },
   {
     number: "03",
-    title: "Develop",
-    description: "The selected direction is refined through detailed design, drawings, material specifications, lighting and technical coordination.",
-    image: "/images/services/approach/03-develop.jpg",
-    tag: "Planning & Details",
+    title: "Visualize",
+    description: "3D visualizations communicate the design clearly and enable informed review before execution.",
+    image: "/images/services/approach/04-visualize-v2.webp",
+    tag: "3D Visualization",
   },
   {
     number: "04",
-    title: "Visualize",
-    description: "3D visualizations communicate the design clearly and enable informed review before execution.",
-    image: "/images/services/approach/04-visualize.jpg",
-    tag: "3D Visualization",
+    title: "Develop",
+    description: "The selected direction is refined through detailed design, drawings, material specifications, lighting and technical coordination.",
+    // The clients reviewing drawings on site.
+    image: "/images/services/approach/02-conceptualize.webp",
+    tag: "Planning & Details",
   },
   {
     number: "05",
@@ -258,6 +260,11 @@ export const PROCESS_STEPS = [
     description: "The design is translated into comprehensive documentation and coordinated information for execution.",
     image: "/images/services/approach/05-deliver.jpg",
     tag: "Under Construction → Final Result",
+    // Shown as a slider: move across it to go from one photo to the other.
+    compare: {
+      before: "/images/services/approach/05-deliver-before-v2.webp",
+      after: "/images/services/approach/05-deliver-after-v2.webp",
+    },
   },
 ] as const;
 

@@ -11,7 +11,7 @@ export const metadata: Metadata = createPageMetadata({
   description:
     "Practical guides from Morphic Spaces on home architecture, interiors, 3D visualization, landscape, design consultancy and renovation in the Chandigarh Tricity.",
   path: "/blog",
-  image: "/images/projects/interior-design/residence-banur-interior.jpg",
+  image: "/images/projects/interior-design/residence-banur-interior-v2.jpg",
   imageAlt: "Residence at Banur interior by Morphic Spaces",
 });
 

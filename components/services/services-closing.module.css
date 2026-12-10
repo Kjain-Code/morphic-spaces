@@ -1,0 +1,34 @@
+/*
+ * A doorway that opens onto the whole photo, then the closing words.
+ * --p is scroll progress (0–1). It defaults to 1, fully open, so without
+ * JavaScript, or with reduced motion, this is a still.
+ */
+.stage {
+  --p: 1;
+  --open: min(1, var(--p) / 0.6);
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .stage {
+    --p: 0;
+  }
+}
+
+.photo {
+  --shut: calc(1 - var(--open));
+  clip-path: inset(calc(var(--shut) * 26%) calc(var(--shut) * 34%) 0);
+}
+
+.image {
+  transform: scale(calc(1.16 - var(--open) * 0.16));
+}
+
+.words:not(:focus-within) {
+  opacity: clamp(0, (var(--p) - 0.5) * 6, 1);
+}
+
+@media (min-aspect-ratio: 17/20) {
+  .photo {
+    clip-path: inset(calc(var(--shut) * 22%) calc(var(--shut) * 41%) 0);
+  }
+}

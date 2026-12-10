@@ -46,7 +46,7 @@ export const BLOG_POSTS: BlogPost[] = [
     serviceSlug: "architecture",
     category: "Architecture",
     publishedAt: "2026-10-20",
-    heroImage: "/images/projects/architecture/residence-mohali.jpg",
+    heroImage: "/images/projects/architecture/residence-mohali-v2.jpg",
     heroAlt: "Residence at Mohali by Morphic Spaces — stone cladding, glass balconies and a planted forecourt",
     relatedProjectIds: ["residence-at-mohali", "arora-residence-panchkula", "residence-at-banur"],
     body: [
@@ -132,7 +132,7 @@ export const BLOG_POSTS: BlogPost[] = [
     publishedAt: "2026-10-20",
     heroImage: "/images/projects/interior-design/panchkula-duplex-interior.jpg",
     heroAlt: "A Panchkula duplex interior by Morphic Spaces — double-height living room in walnut and marble",
-    relatedProjectIds: ["panchkula-duplex-interior", "147p-panchkula-interior", "residence-at-banur-interior"],
+    relatedProjectIds: ["panchkula-duplex-interior", "147p-panchkula", "residence-at-banur-interior"],
     body: [
       {
         type: "p",
@@ -160,7 +160,7 @@ export const BLOG_POSTS: BlogPost[] = [
         src: "/images/projects/interior-design/147p-panchkula-interior.jpg",
         alt: "147-P Residence interior, Panchkula — double-height living room with walnut panelling and faceted timber ceiling",
         caption: "147-P Residence, Panchkula — walnut panelling and a faceted timber ceiling draw the eye upward.",
-        projectId: "147p-panchkula-interior",
+        projectId: "147p-panchkula",
       },
       { type: "h2", id: "lighting", text: "Light it in layers" },
       {
@@ -442,7 +442,7 @@ export const BLOG_POSTS: BlogPost[] = [
     publishedAt: "2026-10-20",
     heroImage: "/images/projects/renovation/147p-panchkula.jpg",
     heroAlt: "147-P, Sector 26, Panchkula — residence by Morphic Spaces in charcoal stone and warm timber",
-    relatedProjectIds: ["147p-panchkula", "147p-panchkula-interior", "interior-at-panchkula"],
+    relatedProjectIds: ["147p-panchkula", "panchkula-duplex-interior", "residence-at-mohali"],
     body: [
       {
         type: "p",
@@ -485,7 +485,7 @@ export const BLOG_POSTS: BlogPost[] = [
         src: "/images/projects/interior-design/interior-panchkula.jpg",
         alt: "A Panchkula interior — open living space built around a sculpted staircase",
         caption: "A Panchkula interior — an open plan organised around the staircase.",
-        projectId: "interior-at-panchkula",
+        projectId: "panchkula-duplex-interior",
       },
       { type: "h2", id: "facade", text: "Upgrade the facade" },
       {

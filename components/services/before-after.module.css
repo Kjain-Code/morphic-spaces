@@ -1,0 +1,91 @@
+/* Where the line sits is written by before-after.tsx, straight onto the
+   elements, once per frame: a clip on the construction photo and a transform on
+   the line. Neither needs the page to be laid out again. */
+
+.frame {
+  position: relative;
+  overflow: hidden;
+  cursor: ew-resize;
+  user-select: none;
+  -webkit-user-select: none;
+  /* A finger still scrolls the page up and down; dragging sideways moves the line. */
+  touch-action: pan-y;
+}
+
+.frame:has(input:focus-visible) {
+  outline: 2px solid var(--gold);
+  outline-offset: -2px;
+}
+
+.frame img {
+  object-fit: cover;
+  pointer-events: none;
+}
+
+/* The construction photo lies on top, shown only left of the line. */
+.before {
+  position: absolute;
+  inset: 0;
+  will-change: clip-path;
+}
+
+/* As wide as the photo, so translateX(37%) puts the line 37% across it. */
+.track {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--ivory);
+  box-shadow: 0 0 12px rgba(23, 22, 20, 0.45);
+}
+
+.handle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  width: 2.75rem;
+  height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: var(--ivory);
+  color: var(--charcoal);
+  transform: translate(-50%, -50%);
+}
+
+.label {
+  position: absolute;
+  bottom: 0.75rem;
+  padding: 0.4rem 0.7rem;
+  background: rgba(23, 22, 20, 0.72);
+  color: var(--ivory);
+  font-size: 0.625rem;
+  letter-spacing: 0.2em;
+  pointer-events: none;
+  text-transform: uppercase;
+}
+
+@media (min-width: 640px) {
+  .label {
+    bottom: 1rem;
+    font-size: 0.6875rem;
+  }
+}
+
+.labelBefore {
+  left: 0.75rem;
+}
+
+.labelAfter {
+  right: 0.75rem;
+}
