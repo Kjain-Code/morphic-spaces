@@ -12,6 +12,24 @@
   /* The camera move finishes at 70%; the rest of the scroll is a hold. */
   --move: min(1, var(--p) / 0.7);
   --rest: calc(1 - var(--move));
+
+  --view-h: 100dvh;
+  --cover-h: max(100dvh, 100vw * 941 / 1672);
+  /* How small the photo can start and still fill the screen's height (see below). */
+  --fit: 1;
+}
+
+/* Registered as lengths, so a browser can divide one by the other. */
+@property --view-h {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+@property --cover-h {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
 }
 
 /* Both photo layers share this box and its exact shape, so they always line up. */
@@ -71,16 +89,33 @@
   }
 }
 
+/*
+ * Screens wider than the photo, such as most Windows laptops (1536 x 730): filling
+ * the width would crop the roof and push the house against the right edge. The photo
+ * starts at the height of the screen instead, whole, and grows to fill it on scroll.
+ * tan(atan2(a, b)) is a / b as a plain number. The 8px covers the pointer drift.
+ */
+@supports (scale: tan(atan2(1px, 1px))) {
+  @media (min-aspect-ratio: 1672/941) {
+    .stage {
+      --fit: clamp(0.6, tan(atan2(var(--view-h) + 8px, var(--cover-h))), 1);
+    }
+  }
+}
+
 @media (min-aspect-ratio: 17/20) {
   .plane {
+    /* Done a little before the camera stops, so the photo's left edge is never seen. */
+    --shrink: calc(1 - min(1, var(--move) * 1.25));
     /* Covers the screen, starting off to the right so the headline has room. */
     top: 50%;
-    height: max(100dvh, 100vw * 941 / 1672);
+    height: var(--cover-h);
+    /* The -10% keeps the smaller photo centred: it scales from 60% down, not from 50%. */
     transform: translate(
         calc(-50% + var(--rest) * 22vw + var(--px) * -10px),
-        calc(-50% + var(--py) * -6px)
+        calc(-50% - var(--shrink) * (1 - var(--fit)) * 10% + var(--py) * -6px)
       )
-      scale(calc(1.02 + var(--move) * 0.03));
+      scale(calc((1.02 + var(--move) * 0.03) * (1 - var(--shrink) * (1 - var(--fit)))));
   }
 
   .melt {
